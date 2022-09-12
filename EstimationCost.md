@@ -14,3 +14,7 @@ The other (possibly) needed change are the values of min and max, so the scaling
 These values describe the smallest and largest costs that can be found in the training data of the pre-trained NN.
 They are needed because the NN only receives scaled data in order to keep the values in a fixed interval.
 Min and max are thus used after predicting the costs in order to reverse the scaling and receive costs that are comparable to the costs of the NLG system.
+
+These values can either be found after the training of a model when using the code of the [CostEstimation repo](https://github.com/minecraft-saar/cost-estimation).
+They will be printed out after training, and alternatively can be acquired from the file that is generated there as well, scaler.json.
+Either take the values from there and edit the default scaler parameters file in this repo, or copy the file scaler.json over as a whole.
