@@ -1,4 +1,4 @@
-(This page revolves around Neural Networks specifically from https://github.com/minecraft-saar/cost-estimation)
+(This page revolves around Neural Networks specifically from [the CostEstimation repo](https://github.com/minecraft-saar/cost-estimation))
 
 When adapting Neural Network cost estimation usage for new scenarios, it will be necessary to train new NN models.
 Of course, those models need new data as well.
