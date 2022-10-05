@@ -7,14 +7,11 @@ EstimationCost contains a copy of parts of the NLG system for direct comparison 
 A few things should be added or changed in case you wish to work with a new scenario.
 
 First, the enum ``ScenarioType`` should receive a name for the new scenario.
-This will be used during initialization of EstimationCost in order to determine the dimensions of the world.
-Thus, in the initialization below ``// prepare NN and dimensions for this scenario`` the correct new model instance and dimensions need to be added in a new if-statement.
+This will be used during initialization of EstimationCost in order to determine the dimensions of the world and the number of special structures that may appear.
+Thus, in the initialization below ``// prepare NN and dimensions for this scenario`` the correct new model instance, dimensions and number of different structures need to be added in a new if-statement.
 
-The other (possibly) needed change are the values of min and max, so the scaling parameters, above the initialization of EstimationCost.
-These values describe the smallest and largest costs that can be found in the training data of the pre-trained NN.
-They are needed because the NN only receives scaled data in order to keep the values in a fixed interval.
-Min and max are thus used after predicting the costs in order to reverse the scaling and receive costs that are comparable to the costs of the NLG system.
-
-These values can either be found after the training of a model when using the code of the [CostEstimation repo](https://github.com/minecraft-saar/cost-estimation).
-They will be printed out after training, and alternatively can be acquired from the file that is generated there as well, scaler.json.
-Either take the values from there and edit the default scaler parameters file in this repo, or copy the file scaler.json over as a whole.
+You also need to make sure to have an appropriate json scaler file (such as ``scaler.json`` in the models folder), which is needed to undo the data scaling that the model internally uses.
+The min and max value of the scaler describe the smallest and largest costs that can be found in the training data of the pre-trained NN.
+They are needed because the NN only receives scaled data in order to keep the values in a fixed interval, so the scaling needs to be reversed on all output produced by the model.
+You can change the min and max values in the given scaler file by replacing them with the values that are output after training when using the code of the [CostEstimation repo](https://github.com/minecraft-saar/cost-estimation).
+Alternatively, you can either copy the scaler file that is produced by that training over or give the program the path to it using the ``-scp PATH`` option.
